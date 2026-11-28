@@ -34,6 +34,9 @@ Accounts are the part the original project version did not have. Registration se
 
 ## Running it locally
 
+<details>
+<summary>Prerequisites, Atlas setup, and starting both halves</summary>
+
 ### Prerequisites
 
 - **Node 22.12 or newer** — Vite 8 and Vitest 5 both require it. Developed against 26.13.1.
@@ -87,6 +90,8 @@ npm run dev
 Open <http://localhost:3000> and register. New accounts start with the full AFI list.
 
 The server logs `Connected to MongoDB database "cinefile".` on success. If it reports `DATABASE UNAVAILABLE` instead, the line below names the cause: a hostname that does not resolve, rejected credentials, or — most often — an IP that is not on the Atlas access list.
+
+</details>
 
 ---
 
