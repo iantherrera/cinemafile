@@ -69,6 +69,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 img {
@@ -593,8 +594,10 @@ input[type="password"]:focus {
   transform: scale(1);
 }
 
-.checkbox:focus-visible {
-  outline: none;
+@supports selector(:has(*)) {
+  .checkbox:focus-visible {
+    outline: none;
+  }
 }
 
 .deleteButton {
