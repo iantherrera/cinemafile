@@ -6,7 +6,29 @@ by Ian Herrera
 
 A full-stack React application for keeping your own copy of the AFI top 100 films — mark what you have seen, flag favourites, drop the ones you will never watch, and reset to the original list whenever you like. Each account keeps its own list.
 
-[Project Notes & Wireframes](https://drive.google.com/file/d/194O0oHOlF9V_1GsRv403Ydp8lIth-PZk/view?usp=sharing) · [Video demo](https://youtu.be/ykbVYPiow3U) (the original capstone submission, before accounts were added)
+[Project Notes & Wireframes](https://drive.google.com/file/d/194O0oHOlF9V_1GsRv403Ydp8lIth-PZk/view?usp=sharing) · [Video demo](https://youtu.be/ykbVYPiow3U) (the 2022 capstone submission — before accounts, and before the redesign shown below)
+
+---
+
+## What it looks like
+
+The gallery leads with the poster art. A movie card marked as favorite gains a border highlight, and a card marked as viewed darkens the poster, so that the card recedes slightly.
+
+![The gallery: a grid of film posters on a near-black background. Each card shows the poster, a rank badge, title and year, the opening of the synopsis, and Viewed and Favorite toggles. Cards marked favorite carry an amber border; cards marked viewed have a dimmed poster.](screenshots/01-gallery-desktop.jpg)
+
+List view offers a compact layout to maximize the display of movie titles.
+
+![List view: one compact row per film, each with a poster thumbnail, rank badge, title and year on the left and the Viewed and Favorite toggles centred to their right.](screenshots/02-list-desktop.jpg)
+
+On a phone the gallery pins to two columns and the list rows stack:
+
+| Gallery | List |
+| --- | --- |
+| ![The gallery on a narrow screen, two poster cards per row.](screenshots/04-gallery-mobile.jpg) | ![List view on a narrow screen, with the title above the toggles beside a taller poster thumbnail.](screenshots/05-list-mobile.jpg) |
+
+Accounts are the part the original project version did not have. Registration seeds a new account with the full AFI list:
+
+![The registration card: username, password and confirm password fields on a dark panel, headed "Create an account" with the line "You start with the full AFI top 100".](screenshots/03-register-desktop.jpg)
 
 ---
 
