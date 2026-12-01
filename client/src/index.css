@@ -5,22 +5,26 @@
 :root {
   color-scheme: dark;
 
-  --bg: #0a0a0c;
-  --bg-tint: #141319;
-  --surface: #17171c;
-  --surface-raised: #1f1f27;
-  --border: #2a2a33;
-  --border-strong: #3b3b47;
-  --control-line: #6a6a7d;
+  --bg: #0d0b08;
+  --bg-tint: #191307;
+  --surface: #161209;
+  --surface-raised: #211a0c;
 
-  --text: #ececf1;
-  --text-muted: #a3a3b1;
-  --text-faint: #8a8a97;
+  --border: #3a2f17;
+  --keyline: #5a4a24;
+  /* Inputs and checkboxes need a 3:1 boundary of their own; the decorative
+     lines above are too dim to identify a control by. */
+  --control-line: #75653a;
 
-  --accent: #e3ab4e;
-  --accent-bright: #f3c470;
-  --accent-line: rgba(227, 171, 78, 0.42);
-  --accent-wash: rgba(227, 171, 78, 0.12);
+  --text: #f2e9d6;
+  --text-muted: #a9997a;
+  --text-faint: #8f8164;
+
+  --accent: #c9a227;
+  --accent-bright: #e0c25c;
+  --accent-line: rgba(201, 162, 39, 0.45);
+  --accent-wash: rgba(201, 162, 39, 0.14);
+  --on-accent: #16100a;
 
   --danger: #e2635a;
   --danger-line: rgba(226, 99, 90, 0.38);
@@ -30,13 +34,8 @@
   --font-serif: 'Faustina', Georgia, 'Times New Roman', serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
-
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.35);
-  --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --chamfer: 10px;
+  --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.6);
 
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --gutter: clamp(1rem, 3vw, 2rem);
@@ -82,7 +81,7 @@ img {
   outline-offset: 2px;
 }
 
-/* The dark canvas: a warm glow where the header sits, cooling to black, with
+/* The dark canvas: a gilt glow where the header sits, cooling to jet, with
    a little film grain so the large flat areas are not dead. */
 #bgWrap {
   position: fixed;
@@ -90,8 +89,8 @@ img {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(90rem 42rem at 50% -14rem, rgba(227, 171, 78, 0.13), transparent 70%),
-    radial-gradient(60rem 40rem at 88% 8%, rgba(120, 58, 96, 0.16), transparent 72%),
+    radial-gradient(90rem 42rem at 50% -14rem, rgba(201, 162, 39, 0.15), transparent 70%),
+    radial-gradient(58rem 38rem at 88% 6%, rgba(122, 78, 24, 0.18), transparent 72%),
     var(--bg);
 }
 
@@ -116,18 +115,18 @@ header {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem var(--gutter);
-  background-color: rgba(10, 10, 12, 0.72);
+  background-color: rgba(10, 8, 6, 0.82);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 3px double var(--accent);
 }
 
 #siteTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 1.05rem + 1.5vw, 2.1rem);
+  font-size: clamp(1.3rem, 1rem + 1.35vw, 1.9rem);
   font-weight: 400;
   line-height: 1.1;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.2em;
   color: var(--accent);
 }
 
@@ -155,31 +154,45 @@ nav {
 .userChip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   max-width: 11rem;
   min-width: 0;
   font-size: 0.8125rem;
 }
 
 .userAvatar {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-content: center;
   flex: none;
-  width: 30px;
-  height: 30px;
-  font-size: 0.75rem;
+  width: 32px;
+  height: 32px;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
   color: var(--accent);
+}
+
+/* The plate is a square turned on its point; the initial inside it stays
+   upright. */
+.userAvatar::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
   background-color: var(--accent-wash);
   border: 1px solid var(--accent-line);
-  border-radius: 50%;
+  transform: rotate(45deg);
 }
 
 .userName {
   min-width: 0;
   overflow: hidden;
+  font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -191,17 +204,18 @@ nav {
 
 .navButton {
   font-family: var(--font-ui);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  padding: 0 1.05rem;
-  color: var(--text);
+  padding: 0 0.95rem;
+  color: var(--accent);
   background-color: transparent;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -216,7 +230,7 @@ nav {
 .navButton:hover {
   color: var(--accent-bright);
   background-color: var(--surface-raised);
-  border-color: var(--accent-line);
+  border-color: var(--accent-bright);
 }
 
 .navButton:disabled {
@@ -225,20 +239,20 @@ nav {
 }
 
 .navButton:disabled:hover {
-  color: var(--text);
+  color: var(--accent);
   background-color: transparent;
-  border-color: var(--border-strong);
+  border-color: var(--accent);
 }
 
 .navButton.primary {
-  color: #1a1206;
+  color: var(--on-accent);
   background-color: var(--accent);
   border-color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .navButton.primary:hover {
-  color: #1a1206;
+  color: var(--on-accent);
   background-color: var(--accent-bright);
   border-color: var(--accent-bright);
 }
@@ -261,31 +275,59 @@ nav {
   padding: clamp(2rem, 7vh, 4.5rem) 1rem;
 }
 
+/* Framed the same way as a card, with all eight corners cut: the outer rule
+   is the panel's background behind a 1px inset, the inner one a shadow on
+   the same shape, so both turn with the chamfer. */
 #loginForm,
 #registrationForm {
+  --panel-shape: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)),
+    0 var(--chamfer)
+  );
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
   width: 100%;
   max-width: 24rem;
-  padding: clamp(1.5rem, 4vw, 2.25rem);
+  padding: clamp(1.6rem, 4vw, 2.35rem);
+  background-color: var(--accent);
+  clip-path: var(--panel-shape);
+}
+
+#loginForm::before,
+#registrationForm::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  clip-path: var(--panel-shape);
+  box-shadow:
+    inset 0 0 0 3px var(--surface),
+    inset 0 0 0 4px var(--accent-line);
 }
 
 .formTitle {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 
 .formTitle + .formLede {
   font-size: 0.875rem;
   color: var(--text-muted);
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
 }
 
 .formHeading {
@@ -309,8 +351,10 @@ nav {
 }
 
 label {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -324,7 +368,7 @@ input[type="password"] {
   color: var(--text);
   background-color: var(--bg-tint);
   border: 1px solid var(--control-line);
-  border-radius: var(--radius);
+  border-radius: 0;
   transition:
     border-color 0.15s var(--ease),
     box-shadow 0.15s var(--ease);
@@ -358,7 +402,6 @@ input[type="password"]:focus {
   color: #ffd8d4;
   background-color: var(--danger-wash);
   border: 1px solid var(--danger-line);
-  border-radius: var(--radius);
 }
 
 #loginForm .errorMessage,
@@ -389,38 +432,71 @@ input[type="password"]:focus {
   padding: var(--gutter);
 }
 
+/* A real border would be sliced off at each chamfer, so the keyline is the
+   card's own background showing through a 1px inset: both follow the same
+   cut, and the line turns the corner instead of stopping at it. */
 .movieCard {
+  --card-shape: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% 100%,
+    0 100%,
+    0 var(--chamfer)
+  );
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  padding: 1px;
+  background-color: var(--accent-line);
+  clip-path: var(--card-shape);
   transition:
-    border-color 0.18s var(--ease),
+    background-color 0.18s var(--ease),
     transform 0.18s var(--ease);
+}
+
+.movieCard::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background-color: var(--surface);
+  clip-path: var(--card-shape);
 }
 
 .movieCard:hover {
   transform: translateY(-2px);
-  border-color: var(--border-strong);
+  background-color: var(--accent);
 }
 
-/* A favourite is picked out by the card itself, so it is findable while
-   scanning a grid of a hundred. */
+/* Every card carries a keyline, so a favourite is picked out by doubling it
+   rather than by having one at all -- findable while scanning a hundred. */
 .movieCard:has(.favoriteCheckContainer input:checked) {
-  border-color: var(--accent-line);
+  background-color: var(--accent);
+}
+
+.movieCard:has(.favoriteCheckContainer input:checked)::before {
+  box-shadow:
+    inset 0 0 0 2px var(--surface),
+    inset 0 0 0 3px var(--accent-line);
 }
 
 /* Something already watched recedes rather than disappearing. */
 .movieCard:has(.viewedCheckContainer input:checked) .posterImg {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .moviePosterContainer {
   background-color: var(--bg-tint);
+}
+
+/* The poster reaches the card's top corners, so it takes the same cut --
+   otherwise it paints over the frame along the diagonal. */
+#movieCardsContainer .moviePosterContainer {
+  clip-path: var(--card-shape);
 }
 
 .posterImg {
@@ -432,43 +508,46 @@ input[type="password"]:focus {
 
 .movieInfoContainer {
   display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.8rem 0.85rem 0.35rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem 0.4rem;
+  text-align: center;
 }
 
 .rank {
   flex: none;
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  min-width: 2em;
-  padding: 0.3em 0.4em;
+  letter-spacing: 0.08em;
+  min-width: 2.2em;
+  padding: 0.25em 0.45em;
   text-align: center;
-  color: var(--accent);
-  background-color: var(--accent-wash);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius-sm);
+  color: var(--on-accent);
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 .titleYearContainer {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.15rem;
   min-width: 0;
+  max-width: 100%;
 }
 
 .title {
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
   color: var(--text);
 }
 
 .year {
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
   color: var(--text-faint);
 }
 
@@ -477,6 +556,7 @@ input[type="password"]:focus {
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--text-muted);
+  text-align: center;
   flex: 1;
   /* Without a cap the longest synopsis in a row sets the height of every card
      in it, and a 600-character one leaves the rest half empty. */
@@ -485,7 +565,7 @@ input[type="password"]:focus {
   padding: 0.3rem 0.85rem 0.85rem;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--keyline) transparent;
 }
 
 .synopsis::-webkit-scrollbar {
@@ -497,19 +577,19 @@ input[type="password"]:focus {
 }
 
 .synopsis::-webkit-scrollbar-thumb {
-  background-color: var(--border-strong);
-  border-radius: 3px;
+  background-color: var(--keyline);
 }
 
 .cardOptionsContainer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
   margin-top: auto;
   padding: 0.55rem 0.5rem;
-  border-top: 1px solid var(--border);
-  background-color: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--accent-line);
+  background-color: rgba(201, 162, 39, 0.05);
 }
 
 .deleteCardContainer {
@@ -524,12 +604,13 @@ input[type="password"]:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  padding: 0.3rem 0.5rem;
+  padding: 0.35rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
@@ -541,7 +622,7 @@ input[type="password"]:focus {
 
 .checkLabel:hover {
   color: var(--text);
-  border-color: var(--border-strong);
+  border-color: var(--keyline);
 }
 
 .checkLabel:has(input:checked) {
@@ -568,7 +649,7 @@ input[type="password"]:focus {
   margin: 0;
   background-color: transparent;
   border: 1px solid var(--control-line);
-  border-radius: 3px;
+  border-radius: 0;
   cursor: pointer;
   transition:
     background-color 0.15s var(--ease),
@@ -581,7 +662,7 @@ input[type="password"]:focus {
   height: 8px;
   transform: scale(0);
   transition: transform 0.12s var(--ease);
-  box-shadow: inset 1em 1em var(--bg);
+  box-shadow: inset 1em 1em var(--on-accent);
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 
@@ -613,7 +694,6 @@ input[type="password"]:focus {
   color: var(--text-faint);
   background-color: transparent;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
   cursor: pointer;
   touch-action: manipulation;
   transition:
@@ -639,6 +719,7 @@ input[type="password"]:focus {
    shared out instead of piling into one gap, and every row lines up with the
    one above it. */
 #listViewContainer .movieCard {
+  --chamfer: 6px;
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr 1fr;
@@ -658,13 +739,15 @@ input[type="password"]:focus {
 #listViewContainer .moviePosterContainer {
   width: 2.5rem;
   overflow: hidden;
-  border-radius: var(--radius-sm);
 }
 
 #listViewContainer .movieInfoContainer {
+  flex-direction: row;
   align-items: center;
+  gap: 0.6rem;
   min-width: 0;
   padding: 0;
+  text-align: left;
 }
 
 #listViewContainer .titleYearContainer {
@@ -675,7 +758,7 @@ input[type="password"]:focus {
 }
 
 #listViewContainer .title {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 #listViewContainer .synopsis {
@@ -711,17 +794,18 @@ input[type="password"]:focus {
 
 #topScrollButton {
   font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 40px;
   padding: 0 1.05rem;
-  color: #1a1206;
+  color: var(--on-accent);
   background-color: var(--accent);
   border: 0;
-  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-float);
   cursor: pointer;
   touch-action: manipulation;
@@ -751,7 +835,9 @@ input[type="password"]:focus {
   .navButton {
     flex: 1;
     min-width: 0;
-    padding: 0 0.6rem;
+    padding: 0 0.45rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
   }
 
   /* Only the initial fits beside three buttons at this width. The name stays
@@ -774,11 +860,13 @@ input[type="password"]:focus {
   }
 
   .movieInfoContainer {
-    padding: 0.6rem 0.6rem 0.3rem;
+    gap: 0.3rem;
+    padding: 0.6rem 0.5rem 0.35rem;
   }
 
   .title {
-    font-size: 0.95rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
   }
 
   .synopsis {
@@ -788,15 +876,16 @@ input[type="password"]:focus {
 
   .cardOptionsContainer {
     gap: 0.25rem;
-    padding: 0.45rem;
+    padding: 0.45rem 0.35rem;
   }
 
   /* Two chips side by side is the most a phone-width card fits; the delete
      control takes the line below rather than squeezing them. */
   .checkLabel {
-    font-size: 0.68rem;
-    gap: 0.3rem;
-    padding: 0.28rem 0.45rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    gap: 0.28rem;
+    padding: 0.4rem 0.35rem;
   }
 
   .checkbox {
