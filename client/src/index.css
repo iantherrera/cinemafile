@@ -411,6 +411,59 @@ input[type="password"]:focus {
 }
 
 /* ============================================================
+   Filter bar
+   ============================================================ */
+
+/* Sits over whichever container is showing, so it takes that one's width. */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  width: min(90rem, 100%);
+  margin: 0 auto;
+  padding: 1rem var(--gutter) 0;
+}
+
+.filterBar[data-view="list"] {
+  width: min(58rem, 100%);
+}
+
+.filterLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.filterChips {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.filterChips .checkLabel {
+  font-size: 0.68rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.filterCount {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.emptyFilter {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  width: min(58rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 10vh, 5rem) var(--gutter);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ============================================================
    Movie list — shared card
    ============================================================ */
 
@@ -587,7 +640,7 @@ input[type="password"]:focus {
   justify-content: center;
   gap: 0.3rem;
   margin-top: auto;
-  padding: 0.55rem 0.5rem;
+  padding: 0.55rem 0.4rem;
   border-top: 1px solid var(--accent-line);
   background-color: rgba(201, 162, 39, 0.05);
 }
@@ -609,7 +662,9 @@ input[type="password"]:focus {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
-  padding: 0.35rem 0.5rem;
+  /* Tight enough that both chips and the delete control still share one line
+     in a 14rem grid column, which is what a 1280px window gives. */
+  padding: 0.35rem 0.45rem;
   border: 1px solid var(--border);
   cursor: pointer;
   user-select: none;
@@ -848,6 +903,20 @@ input[type="password"]:focus {
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+
+  .filterBar {
+    gap: 0.4rem 0.7rem;
+    padding: 0.8rem 0.7rem 0;
+  }
+
+  .filterChips {
+    gap: 0.3rem;
+  }
+
+  .filterChips .checkLabel {
+    font-size: 0.62rem;
+    padding: 0.42rem 0.5rem;
   }
 
   /* A single auto-fill column on a phone makes each card a full screen of

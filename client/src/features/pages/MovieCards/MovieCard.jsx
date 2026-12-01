@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import FilterBar from './FilterBar';
 import Header from '../../Header';
 import ScrollButton from './ScrollButton';
 import { api } from '../../auth/api';
@@ -73,7 +74,14 @@ export default function MovieCards() {
 
   const [movieData, setMovieData] = useState([]);
   const [isListView, setIsListView] = useState(false);
+  const [filters, setFilters] = useState({ viewed: false, favorite: false });
   const [error, setError] = useState(null);
+
+  // Both on means both must hold, so the three cases the bar offers are
+  // viewed, favourited, and the films that are each.
+  const visibleMovies = movieData.filter((movie) => (
+    (!filters.viewed || movie.checked) && (!filters.favorite || movie.favorite)
+  ));
 
   // A session can expire while the page is open; leaving an unsavable list on
   // screen is worse than sending the user back to sign in.
@@ -137,8 +145,11 @@ export default function MovieCards() {
   // The server owns the default list and returns what it wrote, so nothing is
   // uploaded and no local copy is needed. Queued with the saves: a reset that
   // overtook one would be undone by it a moment later.
+  // A reset restores a list where nothing is ticked, so a filter left on
+  // would hand back an empty page.
   const resetMovieData = useCallback(() => {
     setIsListView(false);
+    setFilters({ viewed: false, favorite: false });
     setError(null);
 
     pendingSave.current = pendingSave.current
@@ -154,8 +165,20 @@ export default function MovieCards() {
       <Header isListView={isListView} setIsListView={setIsListView} onReset={resetMovieData} />
       <div id="bgWrap"></div>
       {error && <div className="errorMessage" role="alert">{error}</div>}
+      {movieData.length > 0 && (
+        <FilterBar
+          filters={filters}
+          setFilters={setFilters}
+          shown={visibleMovies.length}
+          total={movieData.length}
+          isListView={isListView}
+        />
+      )}
+      {movieData.length > 0 && visibleMovies.length === 0 && (
+        <p className="emptyFilter">Nothing in your list is marked that way yet.</p>
+      )}
       <div id={isListView ? 'listViewContainer' : 'movieCardsContainer'}>
-        {movieData.map((metaData) => (
+        {visibleMovies.map((metaData) => (
           <MovieCard
             metaData={metaData}
             toggleViewed={toggleViewed}
